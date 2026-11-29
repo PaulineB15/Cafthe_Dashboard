@@ -48,7 +48,9 @@ require_once __DIR__ . '/../App/Repositories/EmployeRepository.php';
 require_once __DIR__ . '/../App/Models/Produit.php'; 
 require_once __DIR__ . '/../App/Repositories/ProduitRepository.php';
 require_once __DIR__ . '/../App/Models/Client.php';
-require_once __DIR__ . '/../App/Repositories/ClientRepository.php'; 
+require_once __DIR__ . '/../App/Repositories/ClientRepository.php';
+require_once __DIR__ . '/../App/Models/Commande.php';
+require_once __DIR__ . '/../App/Repositories/CommandeRepository.php'; 
 
 // Contrôleurs
 require_once __DIR__ . '/../App/Controllers/DashboardController.php';
@@ -57,6 +59,7 @@ require_once __DIR__ . '/../App/Controllers/AuthController.php';
 require_once __DIR__ . '/../App/Controllers/ProfilController.php';
 require_once __DIR__ . '/../App/Controllers/UtilisateurController.php';
 require_once __DIR__ . '/../App/Controllers/ClientController.php';
+require_once __DIR__ . '/../App/Controllers/CommandeController.php';
 
 
 // Initialisation et exécution du Routeur
@@ -106,6 +109,13 @@ $router->post('/clients/creer', [ClientController::class, 'store']);
 $router->get('/clients/editer', [ClientController::class, 'edit']);
 $router->post('/clients/modifier', [ClientController::class, 'update']);
 $router->get('/clients/details', [ClientController::class, 'details']);
+
+// Routes pour "Gestion des commandes"
+$router->get('/commandes', [CommandeController::class, 'index']);
+$router->get('/commandes/details', [CommandeController::class, 'details']);
+$router->post('/commandes/statut', [CommandeController::class, 'updateStatut']);
+
+
 
 // Lance le moteur du Routeur en lui donnant l'URL demandée par le navigateur
 // $_SERVER - Superglobale qui contient l'URL demandée par le navigateur

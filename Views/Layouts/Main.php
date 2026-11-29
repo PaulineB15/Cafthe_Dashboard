@@ -6,6 +6,7 @@ $isStocks = (strpos($currentUri, '/produits') !== false);
 $isProfil = (strpos($currentUri, '/profil') !== false);
 $isUtilisateurs = (strpos($currentUri, '/utilisateurs') !== false);
 $isClients = (strpos($currentUri, '/clients') !== false);
+$isCommandes = (strpos($currentUri, '/commandes') !== false);
 
 // Récupère les informations de l'employé connecté depuis la session
 $employeConnecte = $_SESSION['employe'] ?? null;
@@ -72,7 +73,7 @@ $roleEmploye = $employeConnecte['role'] ?? 'Vendeur';
 
                 <!-- Lien vers les Commandes -->
                 <li>
-                    <a href="#" class="nav-link">
+                    <a href="/Cafthe_Dashboard/Public/commandes" class="nav-link <?= $isCommandes ? 'active' : '' ?>">
                         <i class="fa-solid fa-box-open"></i> Commandes
                     </a>
                 </li>
