@@ -50,7 +50,9 @@ require_once __DIR__ . '/../App/Repositories/ProduitRepository.php';
 require_once __DIR__ . '/../App/Models/Client.php';
 require_once __DIR__ . '/../App/Repositories/ClientRepository.php';
 require_once __DIR__ . '/../App/Models/Commande.php';
-require_once __DIR__ . '/../App/Repositories/CommandeRepository.php'; 
+require_once __DIR__ . '/../App/Repositories/CommandeRepository.php';
+require_once __DIR__ . '/../App/Repositories/CaisseRepository.php';
+ 
 
 // Contrôleurs
 require_once __DIR__ . '/../App/Controllers/DashboardController.php';
@@ -60,6 +62,7 @@ require_once __DIR__ . '/../App/Controllers/ProfilController.php';
 require_once __DIR__ . '/../App/Controllers/UtilisateurController.php';
 require_once __DIR__ . '/../App/Controllers/ClientController.php';
 require_once __DIR__ . '/../App/Controllers/CommandeController.php';
+require_once __DIR__ . '/../App/Controllers/CaisseController.php';
 
 
 // Initialisation et exécution du Routeur
@@ -114,6 +117,10 @@ $router->get('/clients/details', [ClientController::class, 'details']);
 $router->get('/commandes', [CommandeController::class, 'index']);
 $router->get('/commandes/details', [CommandeController::class, 'details']);
 $router->post('/commandes/statut', [CommandeController::class, 'updateStatut']);
+
+// Routes pour "Caisse (POS)"
+$router->get('/caisse', [CaisseController::class, 'index']);
+$router->post('/caisse/encaisser', [CaisseController::class, 'encaisser']);
 
 
 

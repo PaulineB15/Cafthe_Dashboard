@@ -73,7 +73,7 @@ class CommandeController
         $repo = $this->getRepository();
         $commande = $repo->findById($id);
 
-        if (!$commande) {
+        if (!$commande || $commande->estEnMagasin()) {
             header('Location: /Cafthe_Dashboard/Public/commandes');
             exit;
         }

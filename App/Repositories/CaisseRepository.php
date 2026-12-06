@@ -25,7 +25,7 @@ class CaisseRepository
      * Enregistre une vente complète en magasin (commande + lignes + décrémentation stock)
      * @param int    $idClient
      * @param string $modePaiement ('CB', 'Espèces', 'Chèque')
-     * @param array  $panier       Liste d'éléments ['id_produit' => int, 'quantite' => int]
+     * @param array  $panier       Liste d'éléments ['id_produit' => int, 'quantite' => int, 'poids' => float]
      * @return int   L'ID de la commande créée
      */
     public function enregistrerVente(int $idClient, string $modePaiement, array $panier): int
@@ -34,11 +34,11 @@ class CaisseRepository
 
         try {
             $montantTotal = 0.0;
-            $lignesValidees = [];
+            $totauxParProduit = [];
 
-            // 1. Vérification des prix et des stocks en base pour chaque article du panier
+            // 1. Vérification des prix et calcul du montant exact
             $stmtProduit = $this->db->prepare("
-                SELECT ID_PRODUIT, NOM_PRODUIT, PRIX_TTC, STOCK
+                SELECT ID_PRODUIT, NOM_PRODUIT, TYPE_VENTE, PRIX_TTC, STOCK
                 FROM produit
                 WHERE ID_PRODUIT = :id AND EST_ACTIF = 1
                 FOR UPDATE
@@ -47,6 +47,7 @@ class CaisseRepository
             foreach ($panier as $article) {
                 $idProduit = (int)$article['id_produit'];
                 $quantite = (int)$article['quantite'];
+                $poids = (float)($article['poids'] ?? 1.0);
 
                 if ($quantite <= 0) {
                     continue;
@@ -59,29 +60,48 @@ class CaisseRepository
                     throw new RuntimeException("Un des produits sélectionnés n'est plus disponible.");
                 }
 
-                if ((int)$produit['STOCK'] < $quantite) {
-                    throw new RuntimeException(
-                        "Stock insuffisant pour « " . $produit['NOM_PRODUIT'] . " » (disponible : " . (int)$produit['STOCK'] . ")."
-                    );
-                }
+                // Si le produit n'est pas en vrac, le coefficient reste 1
+                $coefPoids = ($produit['TYPE_VENTE'] === 'Vrac') ? $poids : 1.0;
 
-                $montantTotal += (float)$produit['PRIX_TTC'] * $quantite;
-                $lignesValidees[] = [
-                    'id_produit' => $idProduit,
-                    'quantite'   => $quantite
-                ];
+                // Calcul du prix exact (identique au front React)
+                $montantTotal += (float)$produit['PRIX_TTC'] * $coefPoids * $quantite;
+
+                // Cumul par produit pour respecter la clé primaire (ID_PRODUIT, ID_COMMANDE)
+                if (!isset($totauxParProduit[$idProduit])) {
+                    $totauxParProduit[$idProduit] = [
+                        'nom'      => $produit['NOM_PRODUIT'],
+                        'stock'    => (int)$produit['STOCK'],
+                        'qte_base' => 0.0
+                    ];
+                }
+                $totauxParProduit[$idProduit]['qte_base'] += ($coefPoids * $quantite);
             }
 
-            if (empty($lignesValidees)) {
+            if (empty($totauxParProduit)) {
                 throw new RuntimeException("Le panier ne contient aucun article valide.");
             }
 
-            // 2. Insertion de la commande (en magasin, payée et livrée immédiatement)
+            // Vérification finale du stock (arrondi à l'entier supérieur car STOCK est un INT)
+            $lignesValidees = [];
+            foreach ($totauxParProduit as $idProduit => $infos) {
+                $qteADecrementer = (int)ceil($infos['qte_base']);
+                if ($infos['stock'] < $qteADecrementer) {
+                    throw new RuntimeException(
+                        "Stock insuffisant pour « " . $infos['nom'] . " » (disponible : " . $infos['stock'] . ")."
+                    );
+                }
+                $lignesValidees[] = [
+                    'id_produit' => $idProduit,
+                    'quantite'   => $qteADecrementer
+                ];
+            }
+
+            // 2. Insertion de la commande (en magasin : pas de statut de livraison)
             $stmtCommande = $this->db->prepare("
                 INSERT INTO commande (
                     DATE_COMMANDE, STATUT_COMMANDE, MODE_COMMANDE, MODE_PAIEMENT, DATE_PAIEMENT, MONTANT_TOTAL, ID_CLIENT
                 ) VALUES (
-                    CURDATE(), 'Livrée', 'Magasin', :mode_paiement, CURDATE(), :montant_total, :id_client
+                    CURDATE(), NULL, 'Magasin', :mode_paiement, CURDATE(), :montant_total, :id_client
                 )
             ");
             $stmtCommande->execute([
@@ -92,7 +112,7 @@ class CaisseRepository
 
             $idCommande = (int)$this->db->lastInsertId();
 
-            // 3. Insertion des lignes dans contenir + mise à jour du stock produit
+            // 3. Insertion dans contenir + décrémentation du stock
             $stmtContenir = $this->db->prepare("
                 INSERT INTO contenir (ID_PRODUIT, ID_COMMANDE, QUANTITE_COMMANDEE)
                 VALUES (:id_produit, :id_commande, :quantite)
@@ -117,16 +137,13 @@ class CaisseRepository
                 ]);
             }
 
-            // Tout s'est bien passé : on valide définitivement la transaction
             $this->db->commit();
-
             return $idCommande;
         } catch (Throwable $e) {
-            // En cas d'erreur, on annule toutes les opérations SQL de cette vente
             if ($this->db->inTransaction()) {
                 $this->db->rollBack();
             }
             throw $e;
         }
     }
-}
+} 

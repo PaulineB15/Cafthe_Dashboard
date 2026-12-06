@@ -42,34 +42,36 @@
         </p>
     </div>
 
-    <div style="flex: 1; min-width: 260px; background-color: var(--bg-sidebar); padding: 20px; border-radius: 8px;">
-        <h3 style="color: var(--gold); margin-top: 0; font-size: 1em;">LIVRAISON</h3>
-        <?php if ($livraison): ?>
-            <p style="margin: 6px 0;"><strong>N° BL :</strong> <?= (int)$livraison['NUMERO_BL'] ?></p>
-            <p style="margin: 6px 0;"><strong>Transporteur :</strong> <?= htmlspecialchars((string)($livraison['CHOIX_TRANSPORTEUR'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></p>
-            <p style="margin: 6px 0;"><strong>Délai :</strong> <?= (int)($livraison['DELAI_LIVRAISON'] ?? 0) ?> jour(s)</p>
-            <p style="margin: 6px 0;"><strong>Date prévue :</strong> <?= htmlspecialchars((string)($livraison['DATE_LIVRAISON'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></p>
-        <?php else: ?>
-            <p style="color: gray; margin: 0;">Aucune information de livraison enregistrée pour cette commande.</p>
-        <?php endif; ?>
-    </div>
-
-    <form action="/Cafthe_Dashboard/Public/commandes/statut?id=<?= (int)$commande->getId() ?>" method="POST" style="flex: 1; min-width: 260px; background-color: var(--bg-sidebar); padding: 20px; border-radius: 8px;">
-        <h3 style="color: var(--gold); margin-top: 0; font-size: 1em;">METTRE À JOUR LE STATUT</h3>
-        <div style="margin-bottom: 12px;">
-            <label for="statut" style="display: block; margin-bottom: 6px; font-size: 0.9em;">Statut actuel : <strong><?= htmlspecialchars($commande->getStatut(), ENT_QUOTES, 'UTF-8') ?></strong></label>
-            <select id="statut" name="statut" style="width: 100%; padding: 9px; background-color: #333; color: white; border: 1px solid #555; border-radius: 4px;">
-                <?php foreach ($statutsAutorises as $st): ?>
-                    <option value="<?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>" <?= ($commande->getStatut() === $st) ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
+    <?php if (!$commande->estEnMagasin()): ?>
+        <div style="flex: 1; min-width: 260px; background-color: var(--bg-sidebar); padding: 20px; border-radius: 8px;">
+            <h3 style="color: var(--gold); margin-top: 0; font-size: 1em;">LIVRAISON</h3>
+            <?php if ($livraison): ?>
+                <p style="margin: 6px 0;"><strong>N° BL :</strong> <?= (int)$livraison['NUMERO_BL'] ?></p>
+                <p style="margin: 6px 0;"><strong>Transporteur :</strong> <?= htmlspecialchars((string)($livraison['CHOIX_TRANSPORTEUR'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></p>
+                <p style="margin: 6px 0;"><strong>Délai :</strong> <?= (int)($livraison['DELAI_LIVRAISON'] ?? 0) ?> jour(s)</p>
+                <p style="margin: 6px 0;"><strong>Date prévue :</strong> <?= htmlspecialchars((string)($livraison['DATE_LIVRAISON'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></p>
+            <?php else: ?>
+                <p style="color: gray; margin: 0;">Aucune information de livraison enregistrée pour cette commande.</p>
+            <?php endif; ?>
         </div>
-        <button type="submit" style="background-color: var(--gold); color: #1A1A1A; padding: 10px 16px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%;">
-            ENREGISTRER LE STATUT
-        </button>
-    </form>
+
+        <form action="/Cafthe_Dashboard/Public/commandes/statut?id=<?= (int)$commande->getId() ?>" method="POST" style="flex: 1; min-width: 260px; background-color: var(--bg-sidebar); padding: 20px; border-radius: 8px;">
+            <h3 style="color: var(--gold); margin-top: 0; font-size: 1em;">METTRE À JOUR LE STATUT</h3>
+            <div style="margin-bottom: 12px;">
+                <label for="statut" style="display: block; margin-bottom: 6px; font-size: 0.9em;">Statut actuel : <strong><?= htmlspecialchars($commande->getStatut(), ENT_QUOTES, 'UTF-8') ?></strong></label>
+                <select id="statut" name="statut" style="width: 100%; padding: 9px; background-color: #333; color: white; border: 1px solid #555; border-radius: 4px;">
+                    <?php foreach ($statutsAutorises as$st): ?>
+                        <option value="<?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>" <?= ($commande->getStatut() ===$st) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <button type="submit" style="background-color: var(--gold); color: #1A1A1A; padding: 10px 16px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%;">
+                ENREGISTRER LE STATUT
+            </button>
+        </form>
+    <?php endif; ?>
 
 </div>
 
@@ -90,7 +92,7 @@
             <?php if (empty($produits)): ?>
                 <tr><td colspan="5" style="padding: 12px; color: gray;">Aucun produit associé à cette commande.</td></tr>
             <?php else: ?>
-                <?php foreach ($produits as $prod): ?>
+                <?php foreach ($produits as$prod): ?>
                     <tr style="border-bottom: 1px solid #333;">
                         <td style="padding: 10px;"><?= htmlspecialchars((string)$prod['NOM_PRODUIT'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td style="padding: 10px;"><?= htmlspecialchars((string)($prod['CATEGORIE'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>

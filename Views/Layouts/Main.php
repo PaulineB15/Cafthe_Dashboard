@@ -7,6 +7,7 @@ $isProfil = (strpos($currentUri, '/profil') !== false);
 $isUtilisateurs = (strpos($currentUri, '/utilisateurs') !== false);
 $isClients = (strpos($currentUri, '/clients') !== false);
 $isCommandes = (strpos($currentUri, '/commandes') !== false);
+$isCaisse = (strpos($currentUri, '/caisse') !== false);
 
 // Récupère les informations de l'employé connecté depuis la session
 $employeConnecte = $_SESSION['employe'] ?? null;
@@ -66,7 +67,7 @@ $roleEmploye = $employeConnecte['role'] ?? 'Vendeur';
 
                 <!-- Lien vers la Caisse -->
                 <li>
-                    <a href="#" class="nav-link">
+                    <a href="/Cafthe_Dashboard/Public/caisse" class="nav-link <?= $isCaisse ? 'active' : '' ?>">
                         <i class="fa-solid fa-cash-register"></i> Caisse (POS)
                     </a>
                 </li>

@@ -40,7 +40,8 @@ class Commande
 
     public function getId(): int { return $this->id; }
     public function getDateCommande(): string { return $this->dateCommande ?? '-'; }
-    public function getStatut(): string { return $this->statut ?? 'En attente'; }
+    public function getStatut(): string { return $this->statut ?? ''; }
+    public function estEnMagasin(): bool { return $this->modeCommande === 'Magasin'; }
     public function getModeCommande(): string { return $this->modeCommande ?? '-'; }
     public function getModePaiement(): string { return $this->modePaiement ?? 'Non renseigné'; }
     public function getDatePaiement(): string { return $this->datePaiement ?? '-'; }

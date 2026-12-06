@@ -4,7 +4,7 @@
 
 class View
 {
-    // Méthode pour afficher une vue avec ses données + layout optiooneel
+    // Méthode pour afficher une vue avec ses données + layout optionnel
     public static function render(string $viewPath, array $data = [], ?string $layout = 'Main'): void
     {
         // 1. extract() transforme un tableau ['titre' => 'Accueil'] en une variable $titre

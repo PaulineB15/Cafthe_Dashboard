@@ -57,7 +57,7 @@
                         <td style="padding: 10px;"><?= htmlspecialchars($cmd->getNomCompletClient(), ENT_QUOTES, 'UTF-8') ?></td>
                         <td style="padding: 10px;"><?= htmlspecialchars($cmd->getModeCommande(), ENT_QUOTES, 'UTF-8') ?></td>
                         <td style="padding: 10px;"><?= number_format($cmd->getMontantTotal(), 2, ',', ' ') ?> €</td>
-                        <td style="padding: 10px;"><?= htmlspecialchars($cmd->getStatut(), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td style="padding: 10px;"><?= $cmd->estEnMagasin() ? '' : htmlspecialchars($cmd->getStatut(), ENT_QUOTES, 'UTF-8') ?></td>
                         <td style="padding: 10px; white-space: nowrap;">
                             <a href="/Cafthe_Dashboard/Public/commandes/details?id=<?= (int)$cmd->getId() ?>" style="color: var(--gold); text-decoration: none;">
                                 <i class="fa-solid fa-eye"></i> Détails
