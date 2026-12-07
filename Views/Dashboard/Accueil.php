@@ -1,11 +1,11 @@
 <!-- AFFICHAGE DU DASHBOARD -->
 
-<div class="entete-page">
+<header class="entete-page">
     <h1 class="titre-page">ACCUEIL</h1>
-</div>
+</header>
 
 <!-- SECTION 1 : Les 4 KPI principaux (Cartes) -->
-<div class="ligne-kpi">
+<section class="ligne-kpi">
     
     <!-- CHIFFRE D'AFFAIRES -->
     <div class="carte-kpi">
@@ -35,10 +35,10 @@
         <small class="texte-gris">Inscrits en base</small>
     </div>
 
-</div>
+</section>
 
 <!-- SECTION 2 : Graphiques et Listes -->
-<div class="ligne-cartes">
+<main class="ligne-cartes">
     
     <!-- Colonne Principale (Graphiques & Dernières commandes) -->
     <div class="colonne-principale">
@@ -89,7 +89,7 @@
     </div>
 
     <!-- Top Produits (Dynamique) -->
-        <div class="carte">
+        <aside class="carte">
             <h3 class="titre-carte">TOP PRODUITS</h3>
             <ul class="liste-simple liste-espacee">
                 <?php if (empty($topProduits)): ?>
@@ -104,10 +104,10 @@
                     <?php endforeach; ?>
                 <?php endif; ?>
             </ul>
-        </div>
+        </aside>
 
         <!-- Alertes Stocks (Dynamique) -->
-        <div class="carte-alerte-stock">
+        <aside class="carte-alerte-stock">
             <h3 class="titre-alerte-stock"><i class="fa-solid fa-triangle-exclamation"></i> ALERTES STOCK (&lt; 15)</h3>
             <ul class="liste-simple">
                 <?php if (empty($alertesStock)): ?>
@@ -122,7 +122,7 @@
                     <?php endforeach; ?>
                 <?php endif; ?>
             </ul>
-        </div>
+        </aside>
 
     </div>
-</div>
+ </main>

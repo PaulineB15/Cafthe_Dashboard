@@ -96,4 +96,10 @@
 .formulaire-recherche {
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.formulaire-recherche .champ-sombre {
+    width: auto;
 }

@@ -134,6 +134,22 @@
     font-size: 1.9em;
 }
 
+
+/* Cartes en colonnes égales (ex: DetailsCommande.php) */
+.carte-col {
+    flex: 1;
+    min-width: 260px;
+}
+
+.detail-ligne {
+    margin: 6px 0;
+}
+
+.detail-total {
+    margin: 10px 0 0 0;
+    font-size: 1.15em;
+}
+
 /* --- LISTES SIMPLES --- */
 .liste-simple {
     list-style: none;
