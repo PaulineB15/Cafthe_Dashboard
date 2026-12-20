@@ -5,6 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Empêche les moteurs de recherche d'indexer le dashboard -->
+    <meta name="robots" content="noindex, nofollow">
     <title>Connexion - Dashboard CafThé</title>
     <link rel="stylesheet" href="/Cafthe_Dashboard/Public/Assets/Css/Style.css?v=2">
     <link rel="stylesheet" href="/Cafthe_Dashboard/Public/Assets/Css/responsive.css?v=1">
@@ -13,22 +15,24 @@
 
 <body class="page-connexion">
 
-    <div class="boite-connexion"> 
+    <main class="boite-connexion"> 
+
         <!-- Logo + titre -->
-        <div class="connexion-entete">
+        <header class="connexion-entete">
             <img src="/Cafthe_Dashboard/Public/Assets/Images/logo.webp" alt="Logo CafThé" class="connexion-logo">
             <h1 class="connexion-titre">CONNEXION</h1>
             <p class="connexion-sous-titre">Accès réservé à l'équipe CafThé</p>
-        </div>
+        </header>
 
-        <!-- Message d'erreur éventuel -->
+        <!-- Message d'erreur "Email ou mot de passe incorrect" -->
         <?php if (!empty($erreur)): ?>
-            <div class="alerte-erreur">
+            <!-- RGAA ARIA = "role=alert" - pour lecteur d'écran à signaler une alerte -->
+            <div class="alerte-erreur" role="alert">
                 <i class="fa-solid fa-circle-exclamation"></i> <?= htmlspecialchars($erreur) ?>
             </div>
         <?php endif; ?>
 
-        <!-- Formulaire de connexion -->
+        <!-- Formulaire connexion -->
         <form action="/Cafthe_Dashboard/Public/login" method="POST">
             
             <div class="groupe-champ">
@@ -47,7 +51,7 @@
             <a>Mot de passe oublié ?</a>
 
         </form>
-    </div>
+        </main>
 
 </body>
 </html>

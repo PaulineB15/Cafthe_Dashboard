@@ -1,4 +1,8 @@
+
 <?php
+
+// MOULE/LAYOUT DU SITE 
+
 // Récupère l'URL actuelle pour savoir quelle page est active dans le menu
 $currentUri = $_SERVER['REQUEST_URI'];
 $isAccueil = ($currentUri === '/Cafthe_Dashboard/Public/' || $currentUri === '/Cafthe_Dashboard/Public/index.php');
@@ -22,28 +26,34 @@ $roleEmploye = $employeConnecte['role'] ?? 'Vendeur';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Empêche les moteurs de recherche d'indexer le dashboard -->
+    <meta name="robots" content="noindex, nofollow">
     <title>Dashboard CafThé</title>
-    <!-- Ficher CSS + responsive -->
+
+    <!-- Ficher CSS + responsive + typo -->
     <link rel="stylesheet" href="/Cafthe_Dashboard/Public/Assets/Css/Style.css?v=2">
     <link rel="stylesheet" href="/Cafthe_Dashboard/Public/Assets/Css/responsive.css?v=2">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Script du menu burger -->
+
+    <!-- Script Js Menu burger -->
     <script src="/Cafthe_Dashboard/Public/Assets/Js/menu-burger.js" defer></script>
 </head>
 <body>
     
-    <!-- Menu latéral -->
+    <!-- Menu latéral Dashboard -->
     <aside class="sidebar">
 
         <!-- Menu burger (uniquement sur mobile) -->
         <button type="button" id="bouton-burger" class="bouton-burger" aria-label="Ouvrir le menu" aria-expanded="false">
-            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         
-        <!-- En-tête du menu (Logo + Employé connecté + Rôle) -->
+        <!-- En-tête Menu (Logo + Employé connecté + Rôle) -->
         <div class="logo-container">
+            <a href="/Cafthe_Dashboard/Public/" aria-label="Retour à l'accueil du tableau de bord">
             <img src="/Cafthe_Dashboard/Public/Assets/Images/logo.webp" alt="Logo CafThé" class="logo-sidebar">
+            </a>
             <?php if ($employeConnecte): ?>
                 <p class="sidebar-employe">
                     <?= htmlspecialchars($prenomEmploye . ' ' . $nomEmploye) ?>
@@ -54,50 +64,70 @@ $roleEmploye = $employeConnecte['role'] ?? 'Vendeur';
             </p>
         </div>
 
+
         <!-- Navigation principale -->
-        <nav class="nav-menu">
+        <nav class="nav-menu" aria-label="Navigation principale">
             <ul>
                 
-                <!-- Lien vers l'Accueil -->
+                <!-- Accueil Dashboard -->
                 <li>
-                    <a href="/Cafthe_Dashboard/Public/" class="nav-link <?= $isAccueil ? 'active' : '' ?>">
-                        <i class="fa-solid fa-chart-pie"></i> Tableau de bord
+                    <a href="/Cafthe_Dashboard/Public/"
+                       class="nav-link <?= $isAccueil ? 'active' : '' ?>"
+                       <?= $isAccueil ? 'aria-current="page"' : '' ?>>
+                       <!-- alt="" + aria-hidden="true" : icône décorative ignorée par les lecteurs d'écran -->
+                        <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Dashboard.svg" alt="" aria-hidden="true" class="nav-icone">
+                        Tableau de bord
                     </a>
                 </li>
 
-                <!-- Lien vers la Caisse -->
+                <!-- POS -->
                 <li>
-                    <a href="/Cafthe_Dashboard/Public/caisse" class="nav-link <?= $isCaisse ? 'active' : '' ?>">
-                        <i class="fa-solid fa-cash-register"></i> Caisse (POS)
+                    <a href="/Cafthe_Dashboard/Public/caisse"
+                       class="nav-link <?= $isCaisse ? 'active' : '' ?>"
+                       <?= $isCaisse ? 'aria-current="page"' : '' ?>>
+                        <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Pos.svg" alt="" aria-hidden="true" class="nav-icone">
+                Caisse (POS)
                     </a>
                 </li>
 
-                <!-- Lien vers les Commandes -->
+                <!-- Commandes -->
                 <li>
-                    <a href="/Cafthe_Dashboard/Public/commandes" class="nav-link <?= $isCommandes ? 'active' : '' ?>">
-                        <i class="fa-solid fa-box-open"></i> Commandes
+                    <a href="/Cafthe_Dashboard/Public/commandes"
+                       class="nav-link <?= $isCommandes ? 'active' : '' ?>"
+                       <?= $isCommandes ? 'aria-current="page"' : '' ?>>
+                        <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Commande.svg" alt="" aria-hidden="true" class="nav-icone">
+                        Commandes
                     </a>
                 </li>
 
-                <!-- Lien vers les Stocks -->
+                <!-- Stocks -->
                 <li>
-                    <a href="/Cafthe_Dashboard/Public/produits" class="nav-link <?= $isStocks ? 'active' : '' ?>">
-                        <i class="fa-solid fa-mug-hot"></i> Stocks
+                    <a href="/Cafthe_Dashboard/Public/produits"
+                       class="nav-link <?= $isStocks ? 'active' : '' ?>"
+                       <?= $isStocks ? 'aria-current="page"' : '' ?>>
+                        <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Stock.svg" alt="" aria-hidden="true" class="nav-icone">
+                Stocks
                     </a>
                 </li>
 
-                <!-- Lien vers les Clients -->
+                <!-- Clients -->
                 <li>
-                    <a href="/Cafthe_Dashboard/Public/clients" class="nav-link <?= $isClients ? 'active' : '' ?>">
-                        <i class="fa-solid fa-users"></i> Clients
+                    <a href="/Cafthe_Dashboard/Public/clients"
+                       class="nav-link <?= $isClients ? 'active' : '' ?>"
+                       <?= $isClients ? 'aria-current="page"' : '' ?>>
+                        <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Clients.svg" alt="" aria-hidden="true" class="nav-icone">
+                Clients
                     </a>
                 </li>
 
-                <!-- Lien vers les Utilisateurs (Réservé à l'Administrateur) -->
+                <!-- Utilisateurs (Réservé à l'Administrateur) -->
                 <?php if ($roleEmploye === 'Administrateur'): ?>
                 <li>
-                    <a href="/Cafthe_Dashboard/Public/utilisateurs" class="nav-link <?= $isUtilisateurs ? 'active' : '' ?>">
-                        <i class="fa-solid fa-user-shield"></i> Utilisateurs
+                    <a href="/Cafthe_Dashboard/Public/utilisateurs"
+                       class="nav-link <?= $isUtilisateurs ? 'active' : '' ?>"
+                       <?= $isUtilisateurs ? 'aria-current="page"' : '' ?>>
+                        <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Utilisateurs.svg" alt="" aria-hidden="true" class="nav-icone">
+                Utilisateurs
                     </a>
                 </li>
                 <?php endif; ?>
@@ -105,21 +135,25 @@ $roleEmploye = $employeConnecte['role'] ?? 'Vendeur';
             </ul>
         </nav>
 
-        <!-- Bas du menu (Profil & Déconnexion) -->
+        <!-- Menu bas (Profil & Déconnexion) -->
         <div class="sidebar-bas">
             
-            <a href="/Cafthe_Dashboard/Public/profil" class="nav-link <?= $isProfil ? 'active' : '' ?>">
-                <i class="fa-solid fa-user"></i> Mon Profil
+            <a href="/Cafthe_Dashboard/Public/profil"
+               class="nav-link <?= $isProfil ? 'active' : '' ?>"
+               <?= $isProfil ? 'aria-current="page"' : '' ?>>
+                <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Profil.svg" alt="" aria-hidden="true" class="nav-icone">
+                Mon Profil
             </a>
 
             <a href="/Cafthe_Dashboard/Public/logout" class="logout-link">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion
+                <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Exit.svg" alt="" aria-hidden="true" class="nav-icone">
+                Déconnexion
             </a>
         </div>
 
     </aside>
 
-    <!-- Zone principale où tes vues s'injectent -->
+    <!-- Affiche le contenu principal de la variable $content (accueil, stock, commandes, client, caisse) -->
     <main class="main-content">
         <?= $content ?> 
     </main>

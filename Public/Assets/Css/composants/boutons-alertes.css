@@ -185,9 +185,8 @@
     color: var(--gold);
 }
 
+/* Pour le Dashboard */
 .texte-gris { color: gray; }
 .texte-or { color: var(--gold); }
-.texte-vert-clair { color: #99ff99; }
-.texte-jaune { color: #ffcc00; }
 .texte-rouge { color: #ff4c4c; }
 .texte-gras { font-weight: bold; }

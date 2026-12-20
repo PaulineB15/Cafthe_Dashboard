@@ -1,44 +1,45 @@
-<!-- AFFICHAGE DU DASHBOARD -->
+
+<!-- PAGE ACCUEIL - DASHBOARD --> 
 
 <header class="entete-page">
     <h1 class="titre-page">ACCUEIL</h1>
 </header>
 
-<!-- SECTION 1 : Les 4 KPI principaux (Cartes) -->
+<!-- SECTION 1 : 4 CARDS KPI (Indicateurs clés de performance)-->
 <section class="ligne-kpi">
     
-    <!-- CHIFFRE D'AFFAIRES -->
+    <!-- Chiffre d'affaire -->
     <div class="carte-kpi">
         <p class="kpi-label">Chiffre d'affaires</p>
         <h2 class="kpi-valeur-or"><?= number_format((float)$caTotal, 2, ',', ' ') ?> €</h2>
-        <small class="texte-vert-clair">Global à ce jour</small>
+        <small class="texte-gris">À ce jour</small>
     </div>
 
-    <!-- COMMANDES À TRAITER -->
+    <!-- Commandes à traiter -->
     <div class="carte-kpi">
         <p class="kpi-label">Commandes</p>
         <h2 class="kpi-valeur"><?= $nbCommandes ?></h2>
-        <small class="<?= $nbCommandes > 0 ? 'texte-jaune' : 'texte-gris' ?>">À traiter</small>
+        <small class="texte-gris">À traiter</small>
     </div>
 
-    <!-- PANIER MOYEN -->
+    <!-- Panier moyen -->
     <div class="carte-kpi">
         <p class="kpi-label">Panier Moyen</p>
         <h2 class="kpi-valeur"><?= number_format((float)$panierMoyen, 2, ',', ' ') ?> €</h2>
         <small class="texte-gris">Sur toutes les commandes</small>
     </div>
 
-    <!-- CLIENTS -->
+    <!-- Nombre de clients -->
     <div class="carte-kpi">
         <p class="kpi-label">Total Clients</p>
         <h2 class="kpi-valeur"><?= $nbClients ?></h2>
-        <small class="texte-gris">Inscrits en base</small>
+        <small class="texte-gris">Inscrits</small>
     </div>
 
 </section>
 
-<!-- SECTION 2 : Graphiques et Listes -->
-<div class="ligne-cartes">
+<!-- SECTION 2 : Graphiques + Listes -->
+<section class="ligne-cartes">
     
     <!-- Colonne Principale (Graphiques & Dernières commandes) -->
     <div class="colonne-principale">
@@ -54,7 +55,7 @@
             <table class="tableau">
                 <thead>
                     <tr>
-                        <th>N°</th>
+                        <th>N° COMMANDE</th>
                         <th>CLIENT</th>
                         <th>MONTANT</th>
                         <th>STATUT</th>
@@ -108,7 +109,7 @@
 
         <!-- Alertes Stocks (Dynamique) -->
         <aside class="carte-alerte-stock">
-            <h3 class="titre-alerte-stock"><i class="fa-solid fa-triangle-exclamation"></i> ALERTES STOCK (&lt; 15)</h3>
+            <h3 class="titre-alerte-stock">ALERTES STOCK</h3>
             <ul class="liste-simple">
                 <?php if (empty($alertesStock)): ?>
                     <li class="texte-gris">Aucune alerte, les stocks sont bons !</li>
@@ -116,11 +117,11 @@
                     <?php foreach ($alertesStock as $alerte): ?>
                     <li>
                         <strong><?= htmlspecialchars((string)$alerte['NOM_PRODUIT']) ?></strong> <br>
-                        <span class="texte-gris">Stock actuel : </span> 
+                        <span class="texte-gris">Stock : </span> 
                         <span class="texte-rouge texte-gras"><?= htmlspecialchars((string)$alerte['STOCK']) ?></span>
                     </li>
                     <?php endforeach; ?>
                 <?php endif; ?>
             </ul>
         </aside>
-</div>
+</section>
