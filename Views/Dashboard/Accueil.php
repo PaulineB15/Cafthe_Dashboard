@@ -38,7 +38,7 @@
 </section>
 
 <!-- SECTION 2 : Graphiques et Listes -->
-<main class="ligne-cartes">
+<div class="ligne-cartes">
     
     <!-- Colonne Principale (Graphiques & Dernières commandes) -->
     <div class="colonne-principale">
@@ -123,6 +123,4 @@
                 <?php endif; ?>
             </ul>
         </aside>
-
-    </div>
- </main>
+</div>

@@ -1,4 +1,4 @@
-/* Public/Assets/Css/responsive.css */
+
 
 /* Empêche les tableaux larges de casser la mise en page Flexbox */
 .main-content {
@@ -160,7 +160,9 @@
     .carte-large,
     .carte-tableau-clients,
     .carte-tableau-utilisateurs,
-    .colonne-principale {
+    .colonne-principale,
+    .caisse-catalogue, 
+    .caisse-panier {
         min-width: 100%;
         width: 100%;
     }

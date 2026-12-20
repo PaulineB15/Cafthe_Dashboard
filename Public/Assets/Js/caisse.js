@@ -1,3 +1,4 @@
+// Public/Assets/Js/caisse.js
 
 document.addEventListener('DOMContentLoaded', () => {
     const panier = new Map();
@@ -17,13 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
         conteneurInputs.innerHTML = '';
 
         if (panier.size === 0) {
-            conteneurLignes.innerHTML = '<p style="color: gray; margin: 0; font-size: 0.9em;">Aucun article dans le panier.</p>';
+            conteneurLignes.innerHTML = '<p class="panier-vide">Aucun article dans le panier.</p>';
             elHt.textContent = '0,00 €';
             elTva55.textContent = '0,00 €';
             elTva20.textContent = '0,00 €';
             elTtc.textContent = '0,00 €';
             btnValider.disabled = true;
-            btnValider.style.opacity = '0.5';
             return;
         }
 
@@ -49,17 +49,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const libellePoids = item.estVrac ? ` (${item.poids === 1 ? '1kg' : (item.poids * 1000) + 'g'})` : '';
 
             const ligne = document.createElement('div');
-            ligne.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #2c2c2c; font-size: 0.9em;';
+            ligne.className = 'panier-ligne';
             ligne.innerHTML = `
-                <div style="flex: 1;">
+                <div class="panier-ligne-infos">
                     <strong>${item.nom}${libellePoids}</strong><br>
-                    <small style="color: gray;">${formaterEuro(prixUnitaireTtc)} × ${item.quantite}</small>
+                    <small class="texte-gris">${formaterEuro(prixUnitaireTtc)} × ${item.quantite}</small>
                 </div>
-                <div style="display: flex; align-items: center; gap: 6px;">
-                    <button type="button" data-action="moins" data-cle="${cle}" style="background:#333; color:white; border:1px solid #555; width:24px; height:24px; border-radius:4px; cursor:pointer;">-</button>
+                <div class="panier-ligne-actions">
+                    <button type="button" data-action="moins" data-cle="${cle}" class="btn-qte" aria-label="Retirer une unité">-</button>
                     <span>${item.quantite}</span>
-                    <button type="button" data-action="plus" data-cle="${cle}" style="background:#333; color:white; border:1px solid #555; width:24px; height:24px; border-radius:4px; cursor:pointer;">+</button>
-                    <button type="button" data-action="suppr" data-cle="${cle}" style="background:transparent; color:#ff7777; border:none; cursor:pointer; margin-left:4px;"><i class="fa-solid fa-trash"></i></button>
+                    <button type="button" data-action="plus" data-cle="${cle}" class="btn-qte" aria-label="Ajouter une unité">+</button>
+                    <button type="button" data-action="suppr" data-cle="${cle}" class="btn-suppr-ligne" aria-label="Supprimer l'article"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
                 </div>
             `;
             conteneurLignes.appendChild(ligne);
@@ -89,7 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
         elTva20.textContent = formaterEuro(tva20);
         elTtc.textContent = formaterEuro(totalTtc);
         btnValider.disabled = false;
-        btnValider.style.opacity = '1';
     }
 
     document.querySelectorAll('.btn-ajouter-panier').forEach((btn) => {

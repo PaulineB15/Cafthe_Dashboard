@@ -1,15 +1,18 @@
-/* Public/Assets/Css/Style.css */
 
+/* Imports Typographie */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Tenor+Sans&display=swap');
 
-/* Imports des composants communs et styles spécifiques */
+/* Imports Pages + Composants */
 @import url('composants/cartes-grilles.css');
 @import url('composants/boutons-alertes.css');
 @import url('composants/formulaires.css');
 @import url('composants/tableaux.css');
 @import url('pages/login.css');
 @import url('pages/specifiques.css');
+@import url('pages/caisse.css');
 
+
+/* STYLE GENERAL */
 :root {
     --bg-dark: #1A1A1A;
     --bg-sidebar: #222222;
@@ -33,18 +36,17 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Force les boutons et champs à utiliser Montserrat */
 input, button, textarea, select {
     font-family: var(--font-text);
 }
 
-/* Titres en Tenor Sans comme sur le site CafThé */
 h1, h2, h3, h4 {
     font-family: var(--font-title);
     font-weight: 400;
 }
 
-/* --- MENU LATÉRAL (SIDEBAR) --- */
+
+/*  MENU LATÉRAL - Dashboard  */
 .sidebar {
     width: 250px;
     background-color: var(--bg-sidebar);
@@ -116,7 +118,6 @@ h1, h2, h3, h4 {
     transition: color 0.3s ease;
 }
 
-/* Effet au survol de la souris */
 .nav-link:hover {
     background-color: var(--green);
     color: var(--text-light);
@@ -162,7 +163,7 @@ h1, h2, h3, h4 {
     color: white;
 }
 
-/* --- CONTENU PRINCIPAL --- */
+/* CONTAINER - CONTENU PRINCIPAL */
 .main-content {
     flex-grow: 1;
     padding: 30px;

@@ -1,14 +1,14 @@
 <!-- Views/Caisse/Caisse.php -->
-<div style="margin-bottom: 20px;">
-    <h1 style="color: var(--text-light); font-family: 'Tenor Sans', sans-serif;">CAISSE (POS)</h1>
-    <p style="color: gray; margin: 5px 0 0 0;">Enregistrement rapide des ventes en magasin</p>
-</div>
+<header class="entete-page">
+    <h1 class="titre-page">CAISSE (POS)</h1>
+    <p class="sous-titre-page">Enregistrement rapide des ventes en magasin</p>
+</header>
 
 <?php if (!empty($messageSucces)): ?>
-    <div style="background-color: #2a5a2a; color: #99ff99; padding: 12px 15px; border-radius: 6px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <span><i class="fa-solid fa-circle-check"></i> <?= htmlspecialchars($messageSucces, ENT_QUOTES, 'UTF-8') ?></span>
+    <div class="alerte-succes alerte-flex" role="status">
+        <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <?= htmlspecialchars($messageSucces, ENT_QUOTES, 'UTF-8') ?></span>
         <?php if (!empty($derniereCommandeId)): ?>
-            <a href="/Cafthe_Dashboard/Public/commandes/details?id=<?= (int)$derniereCommandeId ?>" style="color: #1A1A1A; background-color: var(--gold); padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 0.85em;">
+            <a href="/Cafthe_Dashboard/Public/commandes/details?id=<?= (int)$derniereCommandeId ?>" class="bouton-or">
                 Voir la commande CMD-<?= (int)$derniereCommandeId ?>
             </a>
         <?php endif; ?>
@@ -16,38 +16,38 @@
 <?php endif; ?>
 
 <?php if (!empty($messageErreur)): ?>
-    <div style="background-color: #5a2a2a; color: #ff9999; padding: 12px 15px; border-radius: 6px; margin-bottom: 20px;">
-        <i class="fa-solid fa-circle-exclamation"></i> <?= htmlspecialchars($messageErreur, ENT_QUOTES, 'UTF-8') ?>
+    <div class="alerte-erreur" role="alert">
+        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> <?= htmlspecialchars($messageErreur, ENT_QUOTES, 'UTF-8') ?>
     </div>
 <?php endif; ?>
 
-<div style="display: flex; gap: 25px; flex-wrap: wrap; align-items: flex-start;">
+<div class="grille-deux-colonnes">
 
     <!-- Colonne gauche : Catalogue produits en stock -->
-    <div style="flex: 2; min-width: 340px; background-color: var(--bg-sidebar); padding: 22px; border-radius: 8px; box-sizing: border-box;">
-        <h2 style="color: var(--gold); margin-top: 0; font-size: 1.1em;">PRODUITS DISPONIBLES</h2>
+    <section class="carte caisse-catalogue">
+        <h2 class="titre-carte-petit">PRODUITS DISPONIBLES</h2>
 
         <?php if (empty($produits)): ?>
-            <p style="color: gray;">Aucun produit en stock disponible.</p>
+            <p class="texte-gris">Aucun produit en stock disponible.</p>
         <?php else: ?>
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;">
+            <div class="grille-produits-caisse">
                 <?php foreach ($produits as $p): ?>
                     <?php $estVrac = (($p['TYPE_VENTE'] ?? '') === 'Vrac'); ?>
-                    <div class="carte-caisse" style="background-color: #252525; border: 1px solid #3a3a3a; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <article class="carte-caisse">
                         <div>
-                            <span style="font-size: 0.75em; color: var(--gold); text-transform: uppercase;">
+                            <span class="caisse-categorie">
                                 <?= htmlspecialchars((string)$p['CATEGORIE'], ENT_QUOTES, 'UTF-8') ?>
                                 <?= $estVrac ? '• Vrac' : '' ?>
                             </span>
-                            <h3 style="margin: 4px 0 6px 0; font-size: 0.95em; color: var(--text-light);">
+                            <h3 class="caisse-nom-produit">
                                 <?= htmlspecialchars((string)$p['NOM_PRODUIT'], ENT_QUOTES, 'UTF-8') ?>
                             </h3>
-                            <p style="margin: 0; font-size: 0.85em; color: gray;">
+                            <p class="caisse-stock">
                                 Stock : <strong><?= (int)$p['STOCK'] ?> <?= $estVrac ? 'kg' : 'unités' ?></strong> — TVA <?= number_format((float)$p['TVA'], 1, ',', ' ') ?> %
                             </p>
 
                             <?php if ($estVrac): ?>
-                                <select class="select-poids" style="margin-top: 8px; width: 100%; padding: 5px; background-color: #333; color: white; border: 1px solid #555; border-radius: 4px; font-size: 0.85em;">
+                                <select class="champ-sombre select-poids" aria-label="Choisir le poids">
                                     <option value="0.25">250g (<?= number_format((float)$p['PRIX_TTC'] * 0.25, 2, ',', ' ') ?> €)</option>
                                     <option value="0.50">500g (<?= number_format((float)$p['PRIX_TTC'] * 0.50, 2, ',', ' ') ?> €)</option>
                                     <option value="0.75">750g (<?= number_format((float)$p['PRIX_TTC'] * 0.75, 2, ',', ' ') ?> €)</option>
@@ -55,8 +55,8 @@
                                 </select>
                             <?php endif; ?>
                         </div>
-                        <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
-                            <strong style="color: var(--gold);">
+                        <div class="caisse-carte-pied">
+                            <strong class="texte-or">
                                 <?= number_format((float)$p['PRIX_TTC'], 2, ',', ' ') ?> €<?= $estVrac ? ' / kg' : '' ?>
                             </strong>
                             <button type="button"
@@ -66,24 +66,23 @@
                                     data-vrac="<?= $estVrac ? '1' : '0' ?>"
                                     data-prix-ttc="<?= (float)$p['PRIX_TTC'] ?>"
                                     data-tva="<?= (float)$p['TVA'] ?>"
-                                    data-stock="<?= (int)$p['STOCK'] ?>"
-                                    style="background-color: var(--gold); color: #1A1A1A; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.85em;">
+                                    data-stock="<?= (int)$p['STOCK'] ?>">
                                 + Ajouter
                             </button>
                         </div>
-                    </div>
+                    </article>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
-    </div>
+    </section>
 
     <!-- Colonne droite : Panier & Encaissement -->
-    <form action="/Cafthe_Dashboard/Public/caisse/encaisser" method="POST" id="form-caisse" style="flex: 1; min-width: 320px; background-color: var(--bg-sidebar); padding: 22px; border-radius: 8px; box-sizing: border-box;">
-        <h2 style="color: var(--gold); margin-top: 0; font-size: 1.1em;">PANIER EN COURS</h2>
+    <form action="/Cafthe_Dashboard/Public/caisse/encaisser" method="POST" id="form-caisse" class="carte caisse-panier">
+        <h2 class="titre-carte-petit">PANIER EN COURS</h2>
 
-        <div style="margin-bottom: 14px;">
-            <label for="id_client" style="display: block; margin-bottom: 5px; font-size: 0.9em;">Client *</label>
-            <select id="id_client" name="id_client" required style="width: 100%; padding: 8px; background-color: #333; color: white; border: 1px solid #555; border-radius: 4px;">
+        <div class="groupe-champ">
+            <label for="id_client" class="etiquette">Client *</label>
+            <select id="id_client" name="id_client" required class="champ-sombre">
                 <option value="">-- Sélectionner un client --</option>
                 <?php foreach ($clients as $c): ?>
                     <option value="<?= (int)$c->getId() ?>">
@@ -93,36 +92,36 @@
             </select>
         </div>
 
-        <div id="panier-lignes" style="margin-bottom: 16px; border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 10px 0; min-height: 60px;">
-            <p id="panier-vide" style="color: gray; margin: 0; font-size: 0.9em;">Aucun article dans le panier.</p>
+        <div id="panier-lignes" class="panier-lignes">
+            <p id="panier-vide" class="panier-vide">Aucun article dans le panier.</p>
         </div>
 
         <!-- Conteneur des champs cachés envoyés en POST -->
         <div id="panier-inputs-caches"></div>
 
         <!-- Récapitulatif HT / TVA / TTC -->
-        <div style="font-size: 0.9em; margin-bottom: 16px;">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                <span style="color: gray;">Total HT :</span>
+        <div class="panier-recap">
+            <div class="panier-recap-ligne">
+                <span class="texte-gris">Total HT :</span>
                 <span id="total-ht">0,00 €</span>
             </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                <span style="color: gray;">TVA 5,5 % :</span>
+            <div class="panier-recap-ligne">
+                <span class="texte-gris">TVA 5,5 % :</span>
                 <span id="total-tva-55">0,00 €</span>
             </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                <span style="color: gray;">TVA 20 % :</span>
+            <div class="panier-recap-ligne">
+                <span class="texte-gris">TVA 20 % :</span>
                 <span id="total-tva-20">0,00 €</span>
             </div>
-            <div style="display: flex; justify-content: space-between; font-size: 1.2em; font-weight: bold; color: var(--gold); border-top: 1px solid #444; padding-top: 8px;">
+            <div class="panier-recap-total">
                 <span>TOTAL TTC :</span>
                 <span id="total-ttc">0,00 €</span>
             </div>
         </div>
 
-        <div style="margin-bottom: 16px;">
-            <label for="mode_paiement" style="display: block; margin-bottom: 5px; font-size: 0.9em;">Mode de paiement *</label>
-            <select id="mode_paiement" name="mode_paiement" required style="width: 100%; padding: 8px; background-color: #333; color: white; border: 1px solid #555; border-radius: 4px;">
+        <div class="groupe-champ">
+            <label for="mode_paiement" class="etiquette">Mode de paiement *</label>
+            <select id="mode_paiement" name="mode_paiement" required class="champ-sombre">
                 <?php foreach ($modesPaiementAutorises as $mode): ?>
                     <option value="<?= htmlspecialchars($mode, ENT_QUOTES, 'UTF-8') ?>">
                         <?= htmlspecialchars($mode, ENT_QUOTES, 'UTF-8') ?>
@@ -131,7 +130,7 @@
             </select>
         </div>
 
-        <button type="submit" id="btn-valider-vente" disabled style="background-color: var(--gold); color: #1A1A1A; padding: 12px 16px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; opacity: 0.5;">
+        <button type="submit" id="btn-valider-vente" disabled class="bouton-vert-plein">
             ENCAISSER LA VENTE
         </button>
     </form>

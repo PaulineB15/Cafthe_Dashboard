@@ -1,0 +1,158 @@
+
+/* Colonnes principales de la caisse */
+.caisse-catalogue {
+    flex: 2;
+    min-width: 340px;
+}
+
+.caisse-panier {
+    flex: 1;
+    min-width: 320px;
+}
+
+
+/* Grille des cartes produits */
+.grille-produits-caisse {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.carte-caisse {
+    background-color: #252525;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.caisse-categorie {
+    font-size: 0.75em;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.caisse-nom-produit {
+    margin: 4px 0 6px 0;
+    font-size: 0.95em;
+    color: var(--text-light);
+    font-family: var(--font-text);
+    font-weight: 600;
+}
+
+.caisse-stock {
+    margin: 0;
+    font-size: 0.85em;
+    color: gray;
+}
+
+.select-poids {
+    margin-top: 8px;
+    padding: 5px;
+    font-size: 0.85em;
+}
+
+.caisse-carte-pied {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-ajouter-panier {
+    background-color: var(--gold);
+    color: var(--bg-dark);
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85em;
+    transition: background-color 0.2s ease;
+}
+
+.btn-ajouter-panier:hover {
+    background-color: #d4b26f;
+}
+
+/* Zone des lignes du panier (générées par caisse.js) */
+.panier-lignes {
+    margin-bottom: 16px;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    padding: 10px 0;
+    min-height: 60px;
+}
+
+.panier-vide {
+    color: gray;
+    margin: 0;
+    font-size: 0.9em;
+}
+
+.panier-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #2c2c2c;
+    font-size: 0.9em;
+}
+
+.panier-ligne:last-child {
+    border-bottom: none;
+}
+
+.panier-ligne-infos {
+    flex: 1;
+}
+
+.panier-ligne-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-qte {
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-suppr-ligne {
+    background: transparent;
+    color: #ff7777;
+    border: none;
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+/* Récapitulatif HT / TVA / TTC */
+.panier-recap {
+    font-size: 0.9em;
+    margin-bottom: 16px;
+}
+
+.panier-recap-ligne {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.panier-recap-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--gold);
+    border-top: 1px solid #444;
+    padding-top: 8px;
+    margin-top: 8px;
+}

@@ -1,6 +1,5 @@
-/* Public/Assets/Css/composants/boutons-alertes.css */
 
-/* --- BOUTONS --- */
+/* BOUTONS */
 .groupe-boutons {
     display: flex;
     gap: 10px;
@@ -58,6 +57,23 @@
     background-color: var(--green-hover);
     border-color: var(--gold);
     transform: translateY(-2px);
+}
+
+/* État désactivé pour les boutons (ex: panier vide en caisse) */
+.bouton-vert-plein:disabled,
+.bouton-or-plein:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Alerte avec bouton d'action à droite */
+.alerte-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 /* Bouton contour aligné sur .btn-secondaire de CafThé */
