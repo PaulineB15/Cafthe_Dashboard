@@ -70,10 +70,16 @@
                             <td data-label="Email"><?= htmlspecialchars($c->getEmail(), ENT_QUOTES, 'UTF-8') ?></td>
                             <td data-label="Ville"><?= htmlspecialchars($c->getVilleFacturation(), ENT_QUOTES, 'UTF-8') ?></td>
                             <td data-label="Actions" class="colonne-actions">
-                                <a href="/Cafthe_Dashboard/Public/clients/details?id=<?= (int)$c->getId() ?>" class="lien-action-clair" title="Voir la fiche client">
+                                <a href="/Cafthe_Dashboard/Public/clients/details?id=<?= (int)$c->getId() ?>" 
+                                class="lien-action-clair" 
+                                title="Voir la fiche client">
+                                <!-- title= affiche une info bulle au survol de la souris -->
                                     <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Voir.svg" alt="Voir fiche client">
                                 </a>
-                                <a href="/Cafthe_Dashboard/Public/clients/editer?id=<?= (int)$c->getId() ?>" class="lien-action-or" title="Modifier la fiche client">
+                                <a href="/Cafthe_Dashboard/Public/clients/editer?id=<?= (int)$c->getId() ?>" 
+                                class="lien-action-or" 
+                                title="Modifier la fiche client">
+                                <!-- title= affiche une info bulle au survol de la souris -->
                                     <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Modifier.svg" alt="Modifier fiche client">
                                 </a>
                             </td>

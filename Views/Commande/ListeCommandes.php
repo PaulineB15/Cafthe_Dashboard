@@ -1,19 +1,25 @@
-<!-- Views/Commande/ListeCommandes.php -->
-<div class="entete-page">
+
+<!-- PAGE LISTE COMMANDES -->
+
+<header class="entete-page">
     <h1 class="titre-page">COMMANDES</h1>
     <p class="sous-titre-page">Suivi et traitement des commandes clients</p>
-</div>
+</header>
 
-<div class="carte-spacieuse">
+<section class="carte-spacieuse">
     <div class="entete-recherche">
         <h2 class="titre-carte-petit">
             LISTE DES COMMANDES (<?= count($commandes) ?>)
         </h2>
 
-        <form action="/Cafthe_Dashboard/Public/commandes" method="GET" class="formulaire-recherche">
-            <input type="text" name="q" value="<?= htmlspecialchars($recherche ?? '', ENT_QUOTES, 'UTF-8') ?>" placeholder="N° commande, client..." class="champ-sombre">
+        <!-- role="search" + method="GET" : formulaire de filtrage/recherche -->
+        <form role="search" action="/Cafthe_Dashboard/Public/commandes" method="GET" class="formulaire-recherche">
+            <input type="text" name="q" value="<?= htmlspecialchars($recherche ?? '', ENT_QUOTES, 'UTF-8') ?>" 
+            placeholder="N° commande, client..." 
+            aria-label="Rechercher par numéro de commande ou client"
+            class="champ-sombre">
 
-            <select name="statut" class="champ-sombre">
+            <select name="statut" aria-label="Filtrer par statut" class="champ-sombre">
                 <option value="">Tous les statuts</option>
                 <?php foreach ($statutsAutorises as $st): ?>
                     <option value="<?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>" <?= ($statutSelectionne === $st) ? 'selected' : '' ?>>
@@ -37,18 +43,23 @@
     <table class="tableau">
         <thead>
             <tr>
-                <th>N° COMMANDE</th>
-                <th>DATE</th>
-                <th>CLIENT</th>
-                <th>CANAL</th>
-                <th>MONTANT</th>
-                <th>STATUT</th>
-                <th>ACTIONS</th>
+                <!-- RGAA "scope="col" - lecteur d'écran (ex: N° COMMANDE: CMD-1033) -->
+                <th scope="col">N° COMMANDE</th>
+                <th scope="col">DATE</th>
+                <th scope="col">CLIENT</th>
+                <th scope="col">CANAL</th>
+                <th scope="col">MONTANT</th>
+                <th scope="col">STATUT</th>
+                <th scope="col">ACTIONS</th>
             </tr>
         </thead>
+
         <tbody>
+            <!-- Condition - Commande non trouvé -->
             <?php if (empty($commandes)): ?>
                 <tr><td colspan="7" class="tableau-vide">Aucune commande trouvée.</td></tr>
+
+            <!-- Condition - Commande trouvée -->    
             <?php else: ?>
                 <?php foreach ($commandes as $cmd): ?>
                     <tr>
@@ -59,8 +70,11 @@
                         <td data-label="Montant"><?= number_format($cmd->getMontantTotal(), 2, ',', ' ') ?> €</td>
                         <td data-label="Statut"><?= $cmd->estEnMagasin() ? '' : htmlspecialchars($cmd->getStatut(), ENT_QUOTES, 'UTF-8') ?></td>
                         <td data-label="Actions" class="colonne-actions">
-                            <a href="/Cafthe_Dashboard/Public/commandes/details?id=<?= (int)$cmd->getId() ?>" class="lien-action-or">
-                                <i class="fa-solid fa-eye"></i> Détails
+                            <a href="/Cafthe_Dashboard/Public/commandes/details?id=<?= (int)$cmd->getId() ?>" 
+                            class="lien-action-or" 
+                            title="Détails de la commande">
+                            <!-- title= affiche une info bulle au survol de la souris -->
+                                <img src="/Cafthe_Dashboard/Public/Assets/Images/Icones/Voir.svg" alt="Voir détails commande">
                             </a>
                         </td>
                     </tr>
@@ -68,4 +82,4 @@
             <?php endif; ?>
         </tbody>
     </table>
-</div>
+</section>

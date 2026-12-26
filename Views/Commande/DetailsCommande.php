@@ -17,26 +17,26 @@
     </a>
 </header>
 
-<!-- Message succès -->
- <!-- PHP vérifie si la variable contient du texte (ex. : «  ajouté avec succès »). -->
+<!-- Message succès - Statut de la commande -->
+ <!-- PHP vérifie si la variable contient du texte (ex. : « Status de la commande mis à jour »). -->
 <?php if (!empty($messageSucces)): ?>
     <!-- role="status" : annonce le message de confirmation sans couper la lecture -->
     <div class="alerte-succes" role="status">
-        <i class="fa-solid fa-circle-check"></i> <?= htmlspecialchars($messageSucces, ENT_QUOTES, 'UTF-8') ?>
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i> <?= htmlspecialchars($messageSucces, ENT_QUOTES, 'UTF-8') ?>
     </div>
 <?php endif; ?>
 
-<!-- Message erreur -->
+<!-- Message erreur - Statut invalide -->
 <?php if (!empty($messageErreur)): ?>
      <!-- role="alert" : annonce immédiatement l'erreur au lecteur d'écran -->
-    <div class="alerte-erreur" role="alerte">
-        <i class="fa-solid fa-circle-exclamation"></i> <?= htmlspecialchars($messageErreur, ENT_QUOTES, 'UTF-8') ?>
+    <div class="alerte-erreur" role="alert">
+        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> <?= htmlspecialchars($messageErreur, ENT_QUOTES, 'UTF-8') ?>
     </div>
 <?php endif; ?>
 
 
 <!-- BLOC INFOS, LIVRAISON + CHANGEMENT STATUT COMMANDE -->
-<Section class="ligne-cartes">
+<section class="ligne-cartes">
 
     <article class="carte carte-col">
         <h2 class="titre-carte-petit">INFORMATIONS GÉNÉRALES</h2>
@@ -46,11 +46,12 @@
         <p class="detail-total">
             <strong>Total TTC :</strong> <span class="texte-or"><?= number_format($commande->getMontantTotal(), 2, ',', ' ') ?> €</span>
         </p>
-</article>
+    </article>
 
+    <!-- Condition - Non affichage du statut livraison car commande en magasin -->
     <?php if (!$commande->estEnMagasin()): ?>
         <article class="carte carte-col">
-            <h3 class="titre-carte-petit">LIVRAISON</h3>
+            <h2 class="titre-carte-petit">LIVRAISON</h2>
             <?php if ($livraison): ?>
                 <p class="detail-ligne"><strong>N° BL :</strong> <?= (int)$livraison['NUMERO_BL'] ?></p>
                 <p class="detail-ligne"><strong>Transporteur :</strong> <?= htmlspecialchars((string)($livraison['CHOIX_TRANSPORTEUR'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></p>
@@ -78,20 +79,21 @@
             </button>
         </form>
     <?php endif; ?>
-</Section>
+</section>
 
 
 <!-- Produits commandés -->
 <section class="carte">
-    <h3 class="titre-carte">PRODUITS COMMANDÉS</h3>
+    <h2 class="titre-carte">PRODUITS COMMANDÉS</h2>
     <table class="tableau">
         <thead>
             <tr>
-                <th>PRODUIT</th>
-                <th>CATÉGORIE</th>
-                <th>PRIX UNITAIRE TTC</th>
-                <th>QUANTITÉ</th>
-                <th>SOUS-TOTAL</th>
+                <!-- RGAA "scope="col" - lecteur d'écran -> cellule + titre (ex: Produit: Coffret "Signature") -->
+                <th scope="col">PRODUIT</th>
+                <th scope="col">CATÉGORIE</th>
+                <th scope="col">PRIX UNITAIRE TTC</th>
+                <th scope="col">QUANTITÉ</th>
+                <th scope="col">SOUS-TOTAL</th>
             </tr>
         </thead>
         <tbody>

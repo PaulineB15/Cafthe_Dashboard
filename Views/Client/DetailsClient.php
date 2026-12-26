@@ -74,9 +74,13 @@
                 <th scope="col">STATUT</th>
             </tr>
         </thead>
+
         <tbody>
+            <!-- Message succès -->
             <?php if (empty($commandes)): ?>
                 <tr><td colspan="5" class="tableau-vide">Aucune commande enregistrée.</td></tr>
+
+            <!-- Message succès -->
             <?php else: ?>
                 <?php foreach ($commandes as $cmd): ?>
                     <tr>
