@@ -180,12 +180,6 @@
     color: #ff9999;
 }
 
-.badge-pro {
-    margin-left: 6px;
-    font-size: 0.78em;
-    color: var(--gold);
-}
-
 /* Pour le Dashboard */
 .texte-gris { color: gray; }
 .texte-or { color: var(--gold); }

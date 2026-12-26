@@ -28,9 +28,10 @@ class ClientController
 
     private function validerFormulaire(array $data): ?string
     {
-        if ($data['prenom'] === '' || $data['nom'] === '' || $data['email'] === '') {
-            return 'Le prénom, le nom et l\'adresse email sont obligatoires.';
-        }
+        // Vérifie que prenom, nom, tel + email ne sont pas vides + contrôle le format de l'email avec filter_var(..., FILTER_VALIDATE_EMAIL)
+        if ($data['prenom'] === '' || $data['nom'] === '' || $data['email'] === '' || $data['telephone'] === '') {
+            return 'Le prénom, le nom, l\'adresse email et le téléphone sont obligatoires.';
+}
         if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
             return 'Veuillez saisir une adresse email valide.';
         }
