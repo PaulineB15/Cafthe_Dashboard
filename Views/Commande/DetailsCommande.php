@@ -1,5 +1,6 @@
-<!-- Views/Commande/DetailsCommande.php -->
-<div class="entete-page-actions">
+<!-- PAGE DETAILS COMMANDE -->
+
+<header class="entete-page-actions">
     <div>
         <h1 class="titre-page">
             COMMANDE CMD-<?= (int)$commande->getId() ?>
@@ -11,39 +12,44 @@
             </a>
         </p>
     </div>
-
     <a href="/Cafthe_Dashboard/Public/commandes" class="bouton-contour">
         Retour aux commandes
     </a>
-</div>
+</header>
 
+<!-- Message succès -->
+ <!-- PHP vérifie si la variable contient du texte (ex. : «  ajouté avec succès »). -->
 <?php if (!empty($messageSucces)): ?>
-    <div class="alerte-succes">
+    <!-- role="status" : annonce le message de confirmation sans couper la lecture -->
+    <div class="alerte-succes" role="status">
         <i class="fa-solid fa-circle-check"></i> <?= htmlspecialchars($messageSucces, ENT_QUOTES, 'UTF-8') ?>
     </div>
 <?php endif; ?>
 
+<!-- Message erreur -->
 <?php if (!empty($messageErreur)): ?>
-    <div class="alerte-erreur">
+     <!-- role="alert" : annonce immédiatement l'erreur au lecteur d'écran -->
+    <div class="alerte-erreur" role="alerte">
         <i class="fa-solid fa-circle-exclamation"></i> <?= htmlspecialchars($messageErreur, ENT_QUOTES, 'UTF-8') ?>
     </div>
 <?php endif; ?>
 
-<!-- Bloc Infos & Changement de statut -->
-<div class="ligne-cartes">
 
-    <div class="carte carte-col">
-        <h3 class="titre-carte-petit">INFORMATIONS GÉNÉRALES</h3>
+<!-- BLOC INFOS, LIVRAISON + CHANGEMENT STATUT COMMANDE -->
+<Section class="ligne-cartes">
+
+    <article class="carte carte-col">
+        <h2 class="titre-carte-petit">INFORMATIONS GÉNÉRALES</h2>
         <p class="detail-ligne"><strong>Canal :</strong> <?= htmlspecialchars($commande->getModeCommande(), ENT_QUOTES, 'UTF-8') ?></p>
         <p class="detail-ligne"><strong>Paiement :</strong> <?= htmlspecialchars($commande->getModePaiement(), ENT_QUOTES, 'UTF-8') ?></p>
         <p class="detail-ligne"><strong>Date paiement :</strong> <?= htmlspecialchars($commande->getDatePaiement(), ENT_QUOTES, 'UTF-8') ?></p>
         <p class="detail-total">
             <strong>Total TTC :</strong> <span class="texte-or"><?= number_format($commande->getMontantTotal(), 2, ',', ' ') ?> €</span>
         </p>
-    </div>
+</article>
 
     <?php if (!$commande->estEnMagasin()): ?>
-        <div class="carte carte-col">
+        <article class="carte carte-col">
             <h3 class="titre-carte-petit">LIVRAISON</h3>
             <?php if ($livraison): ?>
                 <p class="detail-ligne"><strong>N° BL :</strong> <?= (int)$livraison['NUMERO_BL'] ?></p>
@@ -53,10 +59,10 @@
             <?php else: ?>
                 <p class="texte-gris">Aucune information de livraison enregistrée pour cette commande.</p>
             <?php endif; ?>
-        </div>
+            </article>
 
         <form action="/Cafthe_Dashboard/Public/commandes/statut?id=<?= (int)$commande->getId() ?>" method="POST" class="carte carte-col">
-            <h3 class="titre-carte-petit">METTRE À JOUR LE STATUT</h3>
+            <h2 class="titre-carte-petit">METTRE À JOUR LE STATUT</h2>
             <div class="groupe-champ">
                 <label for="statut" class="etiquette">Statut actuel : <strong><?= htmlspecialchars($commande->getStatut(), ENT_QUOTES, 'UTF-8') ?></strong></label>
                 <select id="statut" name="statut" class="champ-sombre">
@@ -72,11 +78,11 @@
             </button>
         </form>
     <?php endif; ?>
+</Section>
 
-</div>
 
 <!-- Produits commandés -->
-<div class="carte">
+<section class="carte">
     <h3 class="titre-carte">PRODUITS COMMANDÉS</h3>
     <table class="tableau">
         <thead>
@@ -104,4 +110,4 @@
             <?php endif; ?>
         </tbody>
     </table>
-</div>
+</section>
