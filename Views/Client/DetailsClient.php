@@ -1,9 +1,13 @@
-<!-- Views/Client/DetailsClient.php -->
-<div class="entete-page-actions">
+
+<!-- PAGE DETAILS CLIENTS -->
+
+<header class="entete-page-actions">
     <div>
+        <!-- Prénom + Nom client -->
         <h1 class="titre-page">
             <?= htmlspecialchars($client->getPrenom() . ' ' . $client->getNom(), ENT_QUOTES, 'UTF-8') ?>
         </h1>
+        <!-- Email + Téléphone -->
         <p class="sous-titre-page">
             <?= htmlspecialchars($client->getEmail(), ENT_QUOTES, 'UTF-8') ?>
             <?php if ($client->getTelephone() !== ''): ?>
@@ -11,6 +15,7 @@
             <?php endif; ?>
         </p>
     </div>
+
     <div class="groupe-boutons">
         <a href="/Cafthe_Dashboard/Public/clients/editer?id=<?= (int)$client->getId() ?>" class="bouton-or">
             Modifier la fiche
@@ -19,21 +24,26 @@
             Retour à la liste
         </a>
     </div>
-</div>
+</header>
 
-<!-- Statistiques personnalisées -->
-<div class="ligne-cartes">
-    <div class="carte-kpi">
+
+<!-- STATISTIQUES PERSONNALISEES (Cahier des charges 5.5) -->
+
+<!-- Nbr Commandes -->
+<section class="ligne-cartes" aria-label="Statistiques du client">
+    <article class="carte-kpi">
         <p class="kpi-label">Commandes passées</p>
         <h2 class="kpi-valeur"><?= (int)($stats['nb_commandes'] ?? 0) ?></h2>
-    </div>
+    </article>
 
-    <div class="carte-kpi">
+    <!-- Panier Moyen -->
+    <article class="carte-kpi">
         <p class="kpi-label">Panier moyen</p>
         <h2 class="kpi-valeur-or"><?= number_format((float)($stats['panier_moyen'] ?? 0), 2, ',', ' ') ?> €</h2>
-    </div>
+    </article>
 
-    <div class="carte carte-large">
+    <!-- Produits favoris -->
+    <article class="carte carte-large">
         <h3 class="titre-carte">PRODUITS FAVORIS</h3>
         <?php if (empty($produitsFavoris)): ?>
             <p class="texte-gris">Aucun produit acheté pour ce client.</p>
@@ -47,20 +57,21 @@
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
-    </div>
-</div>
+    </article>
+</section>
 
-<!-- Historique unifié des commandes -->
-<div class="carte">
+<!-- Historique Commandes -->
+<section class="carte">
     <h3 class="titre-carte">HISTORIQUE DES ACHATS</h3>
     <table class="tableau">
         <thead>
             <tr>
-                <th>N° COMMANDE</th>
-                <th>DATE</th>
-                <th>CANAL</th>
-                <th>MONTANT</th>
-                <th>STATUT</th>
+                <!-- RGAA "scope="col" - lecteur d'écran -> cellule + titre (ex: Montant: 42 euros) -->
+                <th scope="col">N° COMMANDE</th>
+                <th scope="col">DATE</th>
+                <th scope="col">CANAL</th>
+                <th scope="col">MONTANT</th>
+                <th scope="col">STATUT</th>
             </tr>
         </thead>
         <tbody>
@@ -79,4 +90,4 @@
             <?php endif; ?>
         </tbody>
     </table>
-</div>
+</section>

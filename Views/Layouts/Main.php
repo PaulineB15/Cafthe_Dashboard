@@ -1,7 +1,7 @@
 
 <?php
 
-// MOULE/LAYOUT DU SITE 
+// GABARIT/LAYOUT DU SITE (tout ce qui ne change jamais sur le Dashboard)
 
 // Récupère l'URL actuelle pour savoir quelle page est active dans le menu
 $currentUri = $_SERVER['REQUEST_URI'];
@@ -153,7 +153,7 @@ $roleEmploye = $employeConnecte['role'] ?? 'Vendeur';
 
     </aside>
 
-    <!-- Affiche le contenu principal de la variable $content (accueil, stock, commandes, client, caisse) -->
+    <!-- Affiche le contenu principal de la variable $content (Accueil, Stock, ListesCommandes, ListesClient, Caisse) -->
     <main class="main-content">
         <?= $content ?> 
     </main>
