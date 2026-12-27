@@ -198,3 +198,4 @@
 .texte-or { color: var(--gold); }
 .texte-rouge { color: #ff4c4c; }
 .texte-gras { font-weight: bold; }
+.texte-italique { font-style: italic; }
