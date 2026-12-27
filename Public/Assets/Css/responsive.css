@@ -1,18 +1,19 @@
 
+/* GENERAL */
 
-/* Empêche les tableaux larges de casser la mise en page Flexbox */
+/* Empêche les tableaux de casser la mise en page Flexbox */
 .main-content {
     min-width: 0;
 }
 
-/* Bouton burger masqué par défaut sur desktop et tablette */
+/* Bouton burger masqué sur desktop + tablette */
 .bouton-burger {
     display: none;
 }
 
-/* =========================================================
-   TABLETTE (≤ 1024px)
-   ========================================================= */
+
+
+/* TABLETTE (1024px) */
 @media (max-width: 1024px) {
     .sidebar {
         width: 210px;
@@ -23,7 +24,7 @@
         padding: 20px;
     }
 
-    /* Les 4 KPI passent en grille 2x2 */
+    /* 4 KPI => grille 2x2 */
     .ligne-kpi {
         flex-wrap: wrap;
     }
@@ -32,7 +33,7 @@
         flex: 1 1 calc(50% - 20px);
     }
 
-    /* Les tableaux clients et utilisateurs prennent toute la largeur */
+    /* Tableaux "clients" et "utilisateurs" => toute la largeur */
     .carte-tableau-clients,
     .carte-tableau-utilisateurs {
         min-width: 100%;
@@ -46,9 +47,8 @@
     }
 }
 
-/* =========================================================
-   MOBILE (≤ 768px)
-   ========================================================= */
+
+/* MOBILE (768px) */
 @media (max-width: 768px) {
     /* Le menu passe au-dessus du contenu */
     body {
@@ -63,7 +63,7 @@
         position: relative;
     }
 
-    /* Affichage du bouton burger en haut à droite */
+    /* Affichage du menu burger en haut à droite */
     .bouton-burger {
         display: flex;
         align-items: center;
@@ -136,7 +136,7 @@
         box-sizing: border-box;
     }
 
-    /* En-têtes et boutons empilés proprement */
+    /* En-têtes + boutons empilés */
     .entete-page-actions {
         flex-direction: column;
         align-items: flex-start;
@@ -167,7 +167,7 @@
         width: 100%;
     }
 
-    /* Formulaires et filtres en pleine largeur */
+    /* FORMULAIRES + FILTRES => pleine largeur */
     .formulaire-carte,
     .formulaire-profil,
     .formulaire-produit {
@@ -197,7 +197,7 @@
 
 
 
-/* Page de connexion */
+/* PAGE LOGIN */
     .page-connexion {
         padding: 15px;
         box-sizing: border-box;
@@ -208,7 +208,9 @@
     }
 
     
-    /* TABLEAUX EN CARTES SUR MOBILE  */
+    
+    /* TABLEAUX (affichage en card)  */
+
     .tableau,
     .tableau tbody,
     .tableau tr,
@@ -216,15 +218,15 @@
         display: block;
         width: 100%;
         box-sizing: border-box;
-        overflow-wrap: anywhere; /* Pour texte qui revient à la ligne si besoin (ex: email) */
+        overflow-wrap: anywhere; /* Texte qui revient à la ligne si besoin (ex: email) */
     }
 
-    /* On masque l'en-tête classique du tableau */
+    /* Masque l'en-tête du tableau */
     .tableau thead {
         display: none;
     }
 
-    /* Annule le scroll horizontal hérité de la tablette */
+    /* Annule le scroll horizontal de TABLETTE (1024px) */
     .tableau {
         overflow-x: visible;
         white-space: normal;
@@ -265,6 +267,25 @@
         text-align: left;
         flex-shrink: 0;
     }
+
+    /* Regroupe les icônes " modifier" + "supprimer" à droite sur mobile */
+    .tableau td.colonne-actions {
+        justify-content: flex-end;
+        gap: 14px;
+    }
+
+    /* Garde le libellé "ACTIONS" collé à gauche et pousse les icônes à droite */
+    .tableau td.colonne-actions::before {
+        margin-right: auto;
+    }
+
+    /* Aligne proprement les SVG dans les liens d'action */
+    .tableau td.colonne-actions a {
+        display: inline-flex;
+        align-items: center;
+        margin-right: 0;
+    }
+
 
     /* Cas d'un tableau vide ("Aucune commande...") */
     .tableau td.tableau-vide {

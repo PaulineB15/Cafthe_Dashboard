@@ -1,4 +1,5 @@
-/* Public/Assets/Css/composants/formulaires.css */
+
+/* CSS POUR LES FORMULAIRES */
 
 .formulaire-carte {
     flex: 1;
@@ -24,6 +25,7 @@
     padding: 30px;
     border-radius: 8px;
     max-width: 600px;
+    box-sizing: border-box; 
 }
 
 .groupe-champ {
