@@ -1,4 +1,4 @@
-// Public/Assets/Js/menu-burger.js
+// MENU BURGER
 
 document.addEventListener('DOMContentLoaded', () => {
     const boutonBurger = document.getElementById('bouton-burger');

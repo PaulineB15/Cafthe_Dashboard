@@ -101,9 +101,8 @@
 
         <?php else: ?>
             <div class="groupe-champ-large">
-                <label for="nouveau_mot_de_passe" class="etiquette">Nouveau mot de passe (optionnel)</label>
-                <input type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe" autocomplete="new-password" aria-describedby="aide-mdp" class="champ-sombre">
-                <small id="aide-mdp" class="texte-gris">Laisser vide pour conserver le mot de passe actuel.</small>
+                <label for="nouveau_mot_de_passe" class="etiquette">Nouveau mot de passe <span class="texte-italique texte-gris"> (optionnel)</span></label>
+                <input type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe" autocomplete="new-password" class="champ-sombre">
             </div>
         <?php endif; ?>
 

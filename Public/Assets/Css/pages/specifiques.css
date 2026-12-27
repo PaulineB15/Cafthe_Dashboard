@@ -1,15 +1,10 @@
 /* Public/Assets/Css/pages/specifiques.css */
 
-/* Accueil.php : emplacement graphique et carte alertes stock */
+/* Accueil.php : conteneur du graphique Chart.js */
 .zone-graphique {
-    background-color: var(--bg-sidebar);
-    padding: 20px;
-    border-radius: 8px;
-    min-height: 250px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px dashed #444;
+    position: relative;
+    height: 260px;
+    width: 100%;
 }
 
 .carte-alerte-stock {

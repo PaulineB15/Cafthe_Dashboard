@@ -1,6 +1,6 @@
-/* Public/Assets/Css/composants/cartes-grilles.css */
+/* CSS POUR LES CARDS + GRID */
 
-/* --- EN-TÊTES DE PAGE --- */
+/* EN-TÊTES DE PAGE */
 .entete-page {
     margin-bottom: 20px;
 }
@@ -150,7 +150,7 @@
     font-size: 1.15em;
 }
 
-/* --- LISTES SIMPLES --- */
+/* LISTES */
 .liste-simple {
     list-style: none;
     padding: 0;

@@ -53,6 +53,46 @@ class DashboardController
         ");
         $topProduits = $stmtTop->fetchAll();
 
+
+
+        // Card 8 - Évolution du CA/mois (pour Graphique Chart.js)
+
+        // Requête MySQL = toutes les commandes/mois (ex: "2026-12") + additionner montant total.
+        $stmtCaMois = $pdo->query("
+            SELECT DATE_FORMAT(DATE_COMMANDE, '%Y-%m') AS mois,
+            SUM(MONTANT_TOTAL) AS total_ca
+            FROM commande
+            WHERE DATE_COMMANDE IS NOT NULL
+            GROUP BY DATE_FORMAT(DATE_COMMANDE, '%Y-%m')
+            ORDER BY mois ASC
+        ");
+        $caParMois = $stmtCaMois->fetchAll();
+
+        // Préparation des tableaux pour Chart.js (étiquettes en français + montants)
+        $nomsMois = [
+            '01' => 'Jan', '02' => 'Fév', '03' => 'Mar', '04' => 'Avr',
+            '05' => 'Mai', '06' => 'Juin', '07' => 'Juil', '08' => 'Août',
+            '09' => 'Sep', '10' => 'Oct', '11' => 'Nov', '12' => 'Déc'
+        ];
+
+        // Créer les deux tableaux vides attendus par Chart.js
+        $caLabels = [];
+        $caValeurs = [];
+
+        // Pour chaque mois en BDD -> remplit les deux tableaux en parallèle
+        foreach ($caParMois as $ligne) {
+            // explode('-', '2026-12') découpe la chaîne en 2 variables : $annee = '2026' et $moisNum = '12'
+            [$annee, $moisNum] = explode('-', $ligne['mois']);
+
+            // Transforme '2026-12' en 'Déc 2026'
+            $caLabels[]  = ($nomsMois[$moisNum] ?? $moisNum) . ' ' . $annee;
+
+            // Convertit montant -> nombre décimal arrondi à 2 chiffres (ex: 1240.50)
+            $caValeurs[] = round((float)$ligne['total_ca'], 2);
+        }
+
+
+        
         //  Envoie toutes les données dynamiques (ci-dessus) -> Views/Dashboard/Accueil.php
         View::render('Dashboard/Accueil', [
             'caTotal'            => $caTotal,
@@ -61,7 +101,9 @@ class DashboardController
             'nbClients'          => $nbClients,
             'alertesStock'       => $alertesStock,
             'dernieresCommandes' => $dernieresCommandes,
-            'topProduits'        => $topProduits
+            'topProduits'        => $topProduits,
+            'caLabels'           => $caLabels,
+            'caValeurs'          => $caValeurs
         ]);
     }
 }
