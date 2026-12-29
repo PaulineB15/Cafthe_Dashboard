@@ -1,3 +1,4 @@
+<!-- PAGE LOGIN -->
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -27,7 +28,7 @@
         <?php if (!empty($erreur)): ?>
             <!-- RGAA ARIA = "role=alert" - pour lecteur d'écran à signaler une alerte -->
             <div class="alerte-erreur" role="alert">
-                <i class="fa-solid fa-circle-exclamation"></i> <?= htmlspecialchars($erreur) ?>
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> <?= htmlspecialchars($erreur) ?>
             </div>
         <?php endif; ?>
 

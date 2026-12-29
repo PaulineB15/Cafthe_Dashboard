@@ -172,4 +172,67 @@ class EmployeRepository
         $stmt->execute(['id' => $id]);
     }
 
+
+
+    // MOT DE PASSE OUBLIE (login.php)
+
+    // Enregistre le hash du token de réinitialisation + date d'expiration
+    public function enregistrerResetToken(int $idEmploye, string $tokenHash, string $expiration): void
+    {
+        $sql = "UPDATE employe
+                SET RESET_TOKEN = :token, RESET_EXPIRATION = :expiration
+                WHERE ID_EMPLOYE = :id";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            'token'      => $tokenHash,
+            'expiration' => $expiration,
+            'id'         => $idEmploye
+        ]);
+    }
+
+    // Recherche un employé via un token valide + non expiré
+    public function findByResetToken(string $tokenHash): ?Employe
+    {
+        $sql = "SELECT ID_EMPLOYE, NOM_EMPLOYE, PRENOM_EMPLOYE, EMAIL_EMPLOYE, ROLE, MDP_EMPLOYE
+                FROM employe
+                WHERE RESET_TOKEN = :token
+                  AND RESET_EXPIRATION > NOW()
+                LIMIT 1";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['token' => $tokenHash]);
+        $data = $stmt->fetch();
+
+        if (!$data) {
+            return null;
+        }
+
+        return new Employe(
+            (int)$data['ID_EMPLOYE'],
+            $data['NOM_EMPLOYE'],
+            $data['PRENOM_EMPLOYE'],
+            $data['EMAIL_EMPLOYE'],
+            $data['ROLE'],
+            $data['MDP_EMPLOYE'] ?? null
+        );
+    }
+
+    // Met à jour le mot de passe + stop immédiatement le token (usage unique)
+    public function reinitialiserMotDePasse(int $idEmploye, string $nouveauHash): void
+    {
+        $sql = "UPDATE employe
+                SET MDP_EMPLOYE = :hash,
+                    RESET_TOKEN = NULL,
+                    RESET_EXPIRATION = NULL
+                WHERE ID_EMPLOYE = :id";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            'hash' => $nouveauHash,
+            'id'   => $idEmploye
+        ]);
+    }
+
+
 }
